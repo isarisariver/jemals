@@ -18,7 +18,8 @@ backup/
 *.bak
 
 # Sonstiges
-store listing/
+store listing chrome/
+store-listing firefox/
 node_modules/
 tools/
 TODO.md

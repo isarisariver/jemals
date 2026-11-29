@@ -6,8 +6,10 @@
   "default_locale": "en",
   "permissions": [
     "bookmarks",
-    "storage",
-    "favicon"
+    "storage"
+  ],
+  "optional_permissions": [
+    "history"
   ],
   "chrome_url_overrides": {
     "newtab": "newtab.html"
@@ -17,7 +19,10 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "optional_permissions": [
-    "history"
-  ]
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "isarisariver@jemals.com",
+      "strict_min_version": "109.0"
+    }
+  }
 }
