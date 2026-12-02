@@ -142,16 +142,25 @@ footer .spacer{margin-right:auto}
 // ── Hier anpassen. Leer lassen = Link wird ausgeblendet. ──
 const LINKS = {
   store:   'https://chromewebstore.google.com/detail/jemals-%E2%80%93-bookmarks-dashbo/maaombeckickajfncppcmjclikamifnl', 
-  github:  'https://github.com/isarisariver/jemals',  // https://github.com/isarisariver/jemals
-  privacy: 'https://isarisariver.github.io/jemals/privacy-policy.html',  // Link zur Datenschutzerklärung
+  storeFirefox: 'https://addons.mozilla.org/addon/jemals-bookmarks-dashboard/',  
+  github:  'https://github.com/isarisariver/jemals',  
+  privacy: 'https://isarisariver.github.io/jemals/privacy-policy.html', 
   mail:    ''   // mailto:du@example.com
 };
+
+// Firefox-Besucher bekommen den Firefox-Link (falls eingetragen), alle anderen den Chrome-Link
+const useFirefoxLink = /firefox/i.test(navigator.userAgent) && !!LINKS.storeFirefox;
+if (useFirefoxLink) {
+  LINKS.store = LINKS.storeFirefox;
+  document.querySelector('[data-link="store"]').dataset.t = 'cta_store_ff';
+}
 
 const T = {
   de:{theme:'Hell/Dunkel wechseln',nav_features:'Funktionen',nav_privacy:'Datenschutz',nav_source:'Quellcode',
     h1:'Dein neuer Tab. Alle deine Lesezeichen.',
     lead:'Jemals macht den neuen Tab in Deinem Browser zum übersichtlichen Dashboard für deine Lesezeichen: Ordner, Suche und Drag & Drop, alles lokal und ohne Konto.',
     cta_store:'Im Chrome Web Store installieren',cta_source:'Quellcode auf GitHub',
+    cta_store_ff:'Bei Firefox Add-ons installieren',
     shot1:'Ein Ordner offen, die anderen aufgeräumt zugeklappt',
     h_how:'Keine Einrichtung, kein Umzug',p_how:'Jemals nutzt die ganz normalen Lesezeichen von Deinem Browser. Es gibt nichts zu importieren.',
     h1t:'Neu anlegen wie gewohnt',h1p:'Mit dem Stern in der Adressleiste oder mit Strg/Cmd+D. Neue Lesezeichen erscheinen im nächsten neuen Tab.',
@@ -170,10 +179,12 @@ const T = {
     pr3:'Den Verlauf liest Jemals nur, wenn du „Zuletzt besucht“ selbst einschaltest, und gibt die Berechtigung beim Ausschalten wieder ab.',
     pr4:'Der Quellcode ist offen (MIT-Lizenz).',
     f_privacy:'Datenschutzerklärung',f_source:'GitHub',f_contact:'Kontakt'},
+    
   en:{theme:'Switch light/dark',nav_features:'Features',nav_privacy:'Privacy',nav_source:'Source code',
     h1:'Your new tab. All your bookmarks.',
     lead:'Jemals turns your browser’s new tab into a clean dashboard for your bookmarks: folders, search, and drag & drop, all local and without an account.',
     cta_store:'Install from the Chrome Web Store',cta_source:'Source code on GitHub',
+    cta_store_ff:'Get the Firefox add-on',
     shot1:'Jemals Bookmarks Dashboard',
     h_how:'No setup, no migration',p_how:'Jemals uses your browser’s regular bookmarks. There is nothing to import.',
     h1t:'Add them as usual',h1p:'With the star in the address bar or Ctrl/Cmd+D. New bookmarks show up in your next new tab.',
